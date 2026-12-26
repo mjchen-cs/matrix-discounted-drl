@@ -1,0 +1,4 @@
+{"env": "chain", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.1, "seed": 100, "J": 92, "w2": 12.236589577078178, "floor": 7.341397130776094, "kappa": null, "m": "all"}
+{"env": "chain", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.1, "seed": 101, "J": 92, "w2": 8.882451882540757, "floor": 6.5953101054929295, "kappa": null, "m": "all"}
+{"env": "chain", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.3, "seed": 100, "J": 92, "w2": 11.963982288901033, "floor": 7.341397130776094, "kappa": null, "m": "all"}
+{"env": "chain", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.3, "seed": 101, "J": 92, "w2": 8.165480788764244, "floor": 6.5953101054929295, "kappa": null, "m": "all"}

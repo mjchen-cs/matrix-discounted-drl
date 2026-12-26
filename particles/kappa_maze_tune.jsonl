@@ -1,0 +1,16 @@
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.03, "seed": 101, "J": 47, "w2": 0.10465069956591457, "floor": 0.16235323055971682, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.01, "seed": 100, "J": 47, "w2": 0.11255986183514684, "floor": 0.1501742423878863, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.03, "seed": 100, "J": 47, "w2": 0.11104489464510398, "floor": 0.1501742423878863, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.01, "seed": 101, "J": 47, "w2": 0.10477294736598275, "floor": 0.16235323055971682, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.1, "seed": 100, "J": 47, "w2": 0.11292501102510807, "floor": 0.1501742423878863, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.1, "seed": 101, "J": 47, "w2": 0.11804506936279521, "floor": 0.16235323055971682, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.3, "seed": 100, "J": 47, "w2": 0.10556838707710393, "floor": 0.1501742423878863, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "energy", "lr": 0.3, "seed": 101, "J": 47, "w2": 0.11697881898665097, "floor": 0.16235323055971682, "kappa": null, "m": 4}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.01, "seed": 100, "J": 23, "w2": 0.11654320503573748, "floor": 0.1501742423878863, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.01, "seed": 101, "J": 23, "w2": 0.10261036097318654, "floor": 0.16235323055971682, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.03, "seed": 101, "J": 23, "w2": 0.10564637928038625, "floor": 0.16235323055971682, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.03, "seed": 100, "J": 23, "w2": 0.12347672661317077, "floor": 0.1501742423878863, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.1, "seed": 100, "J": 23, "w2": 0.12058100682152637, "floor": 0.1501742423878863, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.1, "seed": 101, "J": 23, "w2": 0.12491317465649522, "floor": 0.16235323055971682, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.3, "seed": 100, "J": 23, "w2": 0.1331964553520935, "floor": 0.1501742423878863, "kappa": 0.99, "m": "all"}
+{"env": "maze", "gamma": "nonnormal", "regime": "one-sample", "method": "adapted", "lr": 0.3, "seed": 101, "J": 23, "w2": 0.1317183888727561, "floor": 0.16235323055971682, "kappa": 0.99, "m": "all"}
