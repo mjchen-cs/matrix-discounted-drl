@@ -4,3 +4,5 @@ matplotlib
 jax
 optax
 torch
+mo-gymnasium
+gymnasium[box2d,mujoco]

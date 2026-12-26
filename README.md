@@ -7,6 +7,7 @@ The update is `R + Gamma Z'` with a matrix discount `Gamma`. The code compares t
 ## Layout
 
 - `particles/`: tabular problems, linear TD, the 10-state chain and the symbolic 7x7 maze. NumPy and JAX, CPU only.
+- `benchmarks/`: five MO-Gymnasium tasks with multi-horizon and Taylor discounts. JAX, CPU only.
 - `pixel/`: the 7x7 maze from 84x84 images, for policy evaluation and control. PyTorch, one GPU.
 
 Every script reads and writes result files in its own folder. The `.jsonl` and `.json` files are the runs reported in the paper, one run per line in the `.jsonl` files.
@@ -17,7 +18,7 @@ Every script reads and writes result files in its own folder. The `.jsonl` and `
 pip install -r requirements.txt
 ```
 
-Install the PyTorch build that matches your GPU from pytorch.org. The pixel runs used PyTorch 2.11.0 with CUDA 12.8. JAX is needed only for `scale.py`, `pairwise.py`, `diverge.py` and `diverge_length.py`.
+Install the PyTorch build that matches your GPU from pytorch.org. The pixel runs used PyTorch 2.11.0 with CUDA 12.8. JAX is needed only for `scale.py`, `pairwise.py`, `diverge.py`, `diverge_length.py` and `benchmarks/`. MO-Gymnasium, Box2D and MuJoCo are needed only for `benchmarks/collect.py`.
 
 ## Reproducing the paper
 
@@ -29,11 +30,13 @@ Run the commands inside the folder named in the heading. **Scripts marked with *
 
 | Result | Command |
 |---|---|
-| Rates and the projected operator (Figure 3a, 3b) | `python rate_and_projection.py` * |
+| Rates and the projected operator (Figure 3a, appendix) | `python rate_and_projection.py` * |
 | Rates along one trajectory | `python markov_rate.py` * |
 | Random linear problems and sampled linear TD | `python linear_td.py` * |
+| Rate of linear TD | `python linear_rate.py` * |
 | One-step contraction ratios | `python check_contraction.py` * |
 | Threshold experiment (Figure 3c, 3d) | `python threshold.py` * |
+| One problem for all coordinates (Figure 3b) | `python one_problem.py` * |
 | Checks for the theorem on coordinates | `python energy_coords.py`, `python direction_check.py` |
 | Small tabular problems | `python table.py energy`, `python table.py maxslice`, `python table.py adapted diagonal` *, then `python table_summary.py` |
 | Same table, non-normal rows of the adapted metric | `python kappa_final.py tune`, `python kappa_final.py chain`, `python kappa_final.py maze 0.03,0.01` * |
@@ -45,9 +48,19 @@ Run the commands inside the folder named in the heading. **Scripts marked with *
 | Learning-rate tables | `python paper_tables.py OUTDIR` |
 | Appendix figures: region where coordinates exist, rates along one trajectory | `python appendix_figures.py OUTDIR` |
 | Appendix tables: linear problems, paired differences, constants in three coordinate systems | `python appendix_tables.py OUTDIR` |
-| Unbiasedness and cost of the sampled gradient (Figure 5c) | `python pairwise.py` |
+| Unbiasedness and cost of the sampled gradient | `python pairwise.py` |
 
 `final.py` reads `tune.jsonl`, the tuning runs of the early configuration, written by `particle_td.py`.
+
+### `benchmarks/`
+
+| Result | Command |
+|---|---|
+| Transitions and Monte Carlo returns (writes `data/`, about 70 MB, not included) | `python collect.py` |
+| All runs, tuning and evaluation (resumes, about 1.5 hours on 4 cores) | `python bench.py` |
+| Appendix table | `python bench_table.py OUTDIR` (needs `data/`) |
+| Linear critics, exact projected operators (resumes, about 20 minutes on 4 cores) | `python linear_bench.py` (needs `data/`) |
+| Appendix table for linear critics | `python linear_table.py OUTDIR` |
 
 ### `pixel/`
 

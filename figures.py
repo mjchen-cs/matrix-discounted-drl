@@ -64,8 +64,9 @@ def theory():
     for k, c, l in (('rate_scalar', '#555555', '$\\Gamma=0.9I$'), ('rate_nonnormal', C['adapted'], 'non-normal $\\Gamma$')): t, e = np.array(P[k]['T']), np.array(P[k]['err']); a.loglog(t, e / e[0], color=c, marker='o', ms=2.5, label=l)
     a.loglog([3e3, 1e5], [6e-1, 1.8e-2], color='k', lw=.8, ls='--'); a.text(6e3, 4.5e-1, 'slope $-1$', fontsize=7.5); a.set(xlabel='TD steps $T$', ylabel='Relative error'); a.legend(frameon=False, loc='lower left', handlelength=1.2, borderaxespad=.1); a.set_title('(a) Tabular TD')
     a = ax[1]
-    for k in ('energy', 'adapted'): y = np.array(P['projection'][k]['trace']); a.semilogy(y / y[0], color=C[k], label=NAME[k])
-    a.set(xlabel='Iteration', ylabel='Coefficient error'); a.legend(frameon=False, loc='upper left', handlelength=1.2, borderaxespad=.1); a.set_ylim(top=1e8); a.set_title('(b) Projected iteration')
+    O = rd('particles/one_problem.json'); c = [t[0] for t in O['test']]
+    for k in ('energy', 'adapted'): a.plot(c[:len(O[k])], [e[0] for e in O[k]], 'o', color=C[k], ms=2.8, mew=0, alpha=.8, label=NAME[k])
+    a.axhline(1, color='k', lw=.8, ls='--'); a.set_xscale('log'); a.set(xlabel='Condition number of $P$', ylabel='Spectral radius', ylim=(.8, 2.9)); a.legend(frameon=False, loc='upper left', handlelength=1.2, borderaxespad=.1); a.set_title('(b) One problem, many $P$')
     a = ax[2]; S = T['sweep']; g = np.linspace(.3, .9, 200); a.axhline(1, color='k', lw=.8, ls='--'); a.plot(g, (.81 / g) ** .5, color='k', lw=1.2, label='$r(\\Gamma)$')
     for n, m, al in (('small', 'v', .35), ('medium', 's', .6), ('large', 'o', 1.)): x = [s for s in S if s['grid'] == n]; a.plot([s['g2'] for s in x], [s['energy'] for s in x], m, color=C['energy'], ms=2.8, alpha=al, mew=0, label='%d atoms' % x[0]['atoms'])
     x = [s for s in S if 'adapted' in s]; a.plot([s['g2'] for s in x], [s['adapted'] for s in x], 'D', color=C['adapted'], ms=2.5, mew=0); a.text(.31, .87, 'adapted', fontsize=7.5)
@@ -95,7 +96,7 @@ def curves():
 
 
 def ablation():
-    fig, ax = plt.subplots(1, 3, figsize=(6.9, 1.6)); a = ax[0]; T = collections.defaultdict(list)
+    fig, ax = plt.subplots(1, 2, figsize=(3.35, 1.55)); a = ax[0]; T = collections.defaultdict(list)
     for x in pix:
         if x['gamma'] == 'nonnormal' and x['coords'] == 'original' and x['seed'] >= 100: T[x['method'], x['lr']].append(x['w2'])
     for m in C: l = sorted(k[1] for k in T if k[0] == m); assert all(len(T[m, v]) == 2 for v in l); a.loglog(l, [np.mean(T[m, v]) for v in l], color=C[m], marker='o', ms=3, label=NAME[m])
@@ -106,12 +107,7 @@ def ablation():
     E = np.array([x['w2'] for x in rl('particles/kappa_chain.jsonl') if x['method'] == 'energy']); k = sorted(K); assert len(E) == 10 and all(len(K[v]) == 10 for v in k), {v: len(K[v]) for v in k}
     y = np.array([[K[v][s] for s in range(10)] for v in k]); a.errorbar(k, y.mean(1), y.std(1, ddof=1) / 10 ** .5, color=C['adapted'], marker='o', ms=3, capsize=2, label=NAME['adapted']); a.axhline(E.mean(), color=C['energy'], label=NAME['energy'])
     print({round(v, 3): (round(r.mean(), 2), round(r.std(ddof=1) / 10 ** .5, 2)) for v, r in zip(k, y)}, 'energy', round(E.mean(), 2)); a.set(xlabel='$\\kappa$', ylabel='$W_2$ error'); a.legend(frameon=False, loc='upper right', handlelength=1.2, borderaxespad=.1); a.set_title('(b) Weight $\\kappa$')
-    a = ax[2]; x = np.arange(3); u, v = (1.6, 2.9, 5.5), (6.5, 32, 60)                 # measured by particles/pairwise.py
-    for d, h, c, l in ((-.19, u, C['adapted'], 'Algorithm 1'), (.19, v, '#a9a9a9', 'all powers')):
-        a.bar(x + d, h, .34, color=c, label=l)
-        for i in range(3): a.text(x[i] + d, h[i] * 1.08, '%g' % h[i], ha='center', fontsize=7)
-    a.axhline(1, color=C['energy'], lw=1.2); a.set_yscale('log'); a.set(ylim=(.8, 200), xlabel='Particles', ylabel='Relative time'); a.set_xticks(x, ['32', '128', '500']); a.grid(False, axis='x'); a.legend(frameon=False, loc='upper left', ncol=2, handlelength=1.2, borderaxespad=.1, columnspacing=1); a.set_title('(c) Cost of one gradient')
-    fig.tight_layout(pad=.3, w_pad=1.2); save(fig, 'fig_ablation')
+    fig.tight_layout(pad=.3, w_pad=.6); save(fig, 'fig_ablation')
 
 
 if __name__ == '__main__':
