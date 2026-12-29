@@ -18,7 +18,7 @@ Every script reads and writes result files in its own folder. The `.jsonl` and `
 pip install -r requirements.txt
 ```
 
-Install the PyTorch build that matches your GPU from pytorch.org. The pixel runs used PyTorch 2.11.0 with CUDA 12.8. JAX is needed only for `scale.py`, `pairwise.py`, `diverge.py`, `diverge_length.py` and `benchmarks/`. MO-Gymnasium, Box2D and MuJoCo are needed only for `benchmarks/collect.py`.
+Install the PyTorch build that matches your GPU from pytorch.org. The pixel runs used PyTorch 2.11.0 with CUDA 12.8. JAX is needed only for `scale.py`, `pairwise.py`, `diverge.py`, `diverge_length.py`, `neural_problem.py`, `neural_checks.py` and `benchmarks/`. MO-Gymnasium, Box2D and MuJoCo are needed only for `benchmarks/collect.py`.
 
 ## Reproducing the paper
 
@@ -34,6 +34,10 @@ Run the commands inside the folder named in the heading. **Scripts marked with *
 | Rates along one trajectory | `python markov_rate.py` * |
 | Random linear problems and sampled linear TD | `python linear_td.py` * |
 | Rate of linear TD | `python linear_rate.py` * |
+| Linear TD along one trajectory | `python linear_markov.py` * |
+| Characterization of contracting metrics | `python converse.py` * |
+| Neural critic on the constructed problem (about 10 minutes, needs JAX) | `python neural_problem.py` * |
+| Its two variations | `python neural_checks.py reward` *, `python neural_checks.py learned` * |
 | One-step contraction ratios | `python check_contraction.py` * |
 | Threshold experiment (Figure 3c, 3d) | `python threshold.py` * |
 | One problem for all coordinates (Figure 3b) | `python one_problem.py` * |
@@ -46,7 +50,7 @@ Run the commands inside the folder named in the heading. **Scripts marked with *
 | Error against training length (Figure 4a) | `python diverge.py`, `python diverge_length.py` (both append) |
 | Ablation of kappa on evaluation seeds (Figure 5b) | `python kappa_sweep.py` (appends) |
 | Learning-rate tables | `python paper_tables.py OUTDIR` |
-| Appendix figures: region where coordinates exist, rates along one trajectory | `python appendix_figures.py OUTDIR` |
+| Appendix figures: region where coordinates exist, rates along one trajectory, neural critic on the constructed problem | `python appendix_figures.py OUTDIR` |
 | Appendix tables: linear problems, paired differences, constants in three coordinate systems | `python appendix_tables.py OUTDIR` |
 | Unbiasedness and cost of the sampled gradient | `python pairwise.py` |
 

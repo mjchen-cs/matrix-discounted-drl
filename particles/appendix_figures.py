@@ -25,3 +25,14 @@ for a, k, t in zip(ax, ('scalar', 'nonnormal'), ('$\\Gamma=0.9I$', '$\\Gamma=0.8
         x = D[k + '_' + m]; a.loglog(x['T'], x['err'], color=c, lw=2, marker='o', ms=3, label='%s, slope $%.2f$' % (l, x['slope']))
     a.set_title(t, fontsize=8); a.set(xlabel='TD steps $T$', ylabel='mean error $e_T$'); a.legend(frameon=False, fontsize=7, loc='lower left')
 fig.tight_layout(pad=.4, w_pad=1.5); fig.savefig(out + '/fig_markov.pdf')
+
+# neural critic on the constructed problem: fixed signed measures (22 coordinate systems, 3 seeds) and trained ones (4 systems)
+D, L = json.load(open('neural_problem.json')), json.load(open('neural_checks_learned.json')); fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.3))
+for r in D['rows']:
+    if (r['opt'], r['lr']) == ('adam', 1e-3): ax[0].semilogy(np.linspace(0, D['steps'], len(r['rms'])), r['rms'], color=dict(energy=SEC, adapted=BLUE)[r['method']], lw=.6, alpha=.6)
+for r in L:
+    if r['lr'] == 1e-3: ax[1].semilogy(np.linspace(0, 3000, len(r['norm'])), r['norm'], color=dict(energy=SEC, adapted=BLUE)[r['method']], lw=1.2)
+for a, t, y in zip(ax, ('fixed signed measures', 'trained signed measures'), ('rms of $\\phi$', 'error norm')):
+    a.grid(color=GRID, lw=.5); a.set_axisbelow(True); a.set_title(t, fontsize=8); a.set(xlabel='training steps', ylabel=y)
+    a.plot([], [], color=SEC, label='Energy'); a.plot([], [], color=BLUE, label='Adapted (ours)')
+ax[0].legend(frameon=False, fontsize=7, loc='center right'); fig.tight_layout(pad=.4, w_pad=1.5); fig.savefig(out + '/fig_neural.pdf')
