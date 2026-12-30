@@ -68,13 +68,22 @@ def random_problem(rng, S=6, rho=.8, kappa=None, nu=24):
     return Problem(G, kappa, u, w, P, r, np.tile(np.arange(S), (S, 1)))
 
 
-def simulate(q, T, runs, rng):
-    """Mean squared error of the averaged iterate with step sizes alpha / d(s), times T."""
-    S, O = q.p.shape; alpha = min(q.d.min(), .5 * T ** (-1 / 3)); one = np.ones((runs, 1, q.W.shape[1])); x = np.ones((runs, S) + q.W.shape, complex); avg = np.zeros_like(x); R = np.arange(runs); c = q.p.cumsum(1)
-    for _ in range(T):
-        avg += x; s = rng.choice(S, runs, p=q.d); o = np.minimum((rng.random(runs)[:, None] > c[s]).sum(1), O - 1); a = (alpha / q.d[s])[:, None, None]
-        x[R, s] = (1 - a) * x[R, s] + a * q.ph[s, o] * np.concatenate([x[R, q.n[s, o]][:, 1:], one], 1)
-    e = (np.abs(avg / T - q.eta) ** 2 * q.W).sum((2, 3)) @ q.d; return T * e.mean(), T * e.std() / runs ** .5
+def simulate(q, T, runs, rng, trajectory, c=10.):
+    """Plain TD with constant step c T^(-2/3). Mean squared error of the average of the last T/2 iterates, times T."""
+    S, O = q.p.shape; a = min(.5, c * T ** (-2 / 3)); one = np.ones((runs, 1, q.W.shape[1])); x = np.ones((runs, S) + q.W.shape, complex); avg = np.zeros_like(x); R = np.arange(runs); C = q.p.cumsum(1)
+    s = rng.choice(S, runs, p=q.d)
+    for t in range(T):
+        if t >= T // 2: avg += x
+        o = np.minimum((rng.random(runs)[:, None] > C[s]).sum(1), O - 1); nxt = q.n[s, o]
+        x[R, s] = (1 - a) * x[R, s] + a * q.ph[s, o] * np.concatenate([x[R, nxt][:, 1:], one], 1)
+        s = nxt if trajectory else rng.choice(S, runs, p=q.d)
+    e = (np.abs(avg / (T - T // 2) - q.eta) ** 2 * q.W).sum((2, 3)) @ q.d; return T * e.mean(), T * e.std() / runs ** .5
+
+
+def one_simulation(job):
+    seed, T, trajectory = job; q = random_problem(np.random.default_rng(10 + seed), S=5, rho=.7, nu=16); L = q.report()
+    m, se = simulate(q, T, 200, np.random.default_rng([seed, T, trajectory]), trajectory)
+    return dict(seed=seed, T=T, trajectory=trajectory, error=m, se=se, lead=2 * L['lead'], bound=2 * L['bound'], d_min=q.d.min())
 
 
 if __name__ == '__main__':
@@ -85,8 +94,8 @@ if __name__ == '__main__':
     for rho in (.3, .5, .7, .8, .9, .95, .98, .99):
         x = hard(rho).report(); k = (1 + rho) / 2; V = k / (k - rho) / (1 - rho) ** 2; x = dict(rho=rho, lead=x['lead'] / 6 / V, bound=x['bound'] / 6 / V, identity_error=x['identity_error']); out['hard'].append(x); print(x, flush=True)
     if 'simulate' in sys.argv:
-        out['simulation'] = []
-        for seed in range(3):
-            q = random_problem(np.random.default_rng(10 + seed), S=5, rho=.7, nu=16); L = q.report()
-            for T in (3000, 30000, 100000): m, se = simulate(q, T, 40, np.random.default_rng(1)); out['simulation'].append(dict(seed=seed, T=T, error=m, se=se, lead=L['lead'], bound=L['bound'])); print(out['simulation'][-1], flush=True)
+        from multiprocessing import Pool
+        jobs = [(seed, T, tr) for T in (100000, 10000) for seed in range(3) for tr in (False, True)]
+        with Pool(4) as pool: out['simulation'] = sorted(pool.imap(one_simulation, jobs), key=lambda x: (x['trajectory'], x['seed'], x['T']))
+        for x in out['simulation']: print(x)
     json.dump(out, open(f, 'w'))

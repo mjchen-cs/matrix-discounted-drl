@@ -1,6 +1,6 @@
 # Matrix-discounted distributional RL
 
-Code and results for the paper
+Code and results for the paper *No Universal Metric for Matrix-Discounted Distributional RL: When a Change of Coordinates Suffices and When It Cannot*.
 
 The update is `R + Gamma Z'` with a matrix discount `Gamma`. The code compares three losses for particle critics: the adapted metric (a weighted sum of energy distances over the powers of `Gamma`), the energy distance, and max-slicing.
 
@@ -50,7 +50,7 @@ Run the commands inside the folder named in the heading. **Scripts marked with *
 | Error against training length (Figure 4a) | `python diverge.py`, `python diverge_length.py` (both append) |
 | Ablation of kappa on evaluation seeds (Figure 5b) | `python kappa_sweep.py` (appends) |
 | Minimizer of the bound over kappa for the 5-state chain | `python kappa_bound.py` |
-| Optimal rate: exact leading terms and simulation (about 5 minutes) | `python optimal_rate.py simulate` * |
+| Optimal rate: exact leading terms and simulation (about 15 minutes) | `python optimal_rate.py simulate` * |
 | Learning-rate tables | `python paper_tables.py OUTDIR` |
 | Appendix figures: region where coordinates exist, rates along one trajectory, neural critic on the constructed problem | `python appendix_figures.py OUTDIR` |
 | Appendix tables: linear problems, paired differences, constants in three coordinate systems | `python appendix_tables.py OUTDIR` |
