@@ -1,6 +1,6 @@
 # Matrix-discounted distributional RL
 
-Code and results for the paper *No Universal Metric for Matrix-Discounted Distributional RL: When a Change of Coordinates Suffices and When It Cannot*.
+Code and results for the paper 
 
 The update is `R + Gamma Z'` with a matrix discount `Gamma`. The code compares three losses for particle critics: the adapted metric (a weighted sum of energy distances over the powers of `Gamma`), the energy distance, and max-slicing.
 
